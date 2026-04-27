@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-dark text-white">
+        <h4><i class="fas fa-calendar-alt"></i> Calendario de Partidos</h4>
+    </div>
+    <div class="card-body">
+        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalPartido">
+            <i class="fas fa-plus"></i> Programar Partido
+        </button>
+        
+        <div class="row">
+            {% for p in partidos %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>{{ p[1] }} vs {{ p[2] }}</h5>
+                        <p><i class="fas fa-calendar"></i> {{ p[1] }}</p>
+                        <p><i class="fas fa-trophy"></i> {{ p[6] if p[6] else "Liga" }}</p>
+                        
+                        {% if p[7] == 1 %}
+                            <h4><span class="badge bg-success">Finalizado: {{ p[3] }} - {{ p[4] }}</span></h4>
+                        {% else %}
+                            <form method="POST" action="{{ url_for('finalizar_partido', id=p[0]) }}" class="mt-2">
+                                <div class="row">
+                                    <div class="col-4">
+                                        <input type="number" name="goles_local" class="form-control" placeholder="Local" required>
+                                    </div>
+                                    <div class="col-4">
+                                        <input type="number" name="goles_visitante" class="form-control" placeholder="Visitante" required>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="submit" class="btn btn-success w-100">Finalizar</button>
+                                    </div>
+                                </div>
+                            </form>
+                        {% endif %}
+                        
+                        <a href="{{ url_for('eliminar_partido', id=p[0]) }}" 
+                           class="btn btn-danger btn-sm mt-2"
+                           onclick="return confirm('¿Eliminar partido?')">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Modal Programar Partido -->
+<div class="modal fade" id="modalPartido" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-plus"></i> Nuevo Partido</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('agregar_partido') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Fecha</label>
+                        <input type="date" name="fecha" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Rival</label>
+                        <input type="text" name="rival" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Competición</label>
+                        <select name="competicion" class="form-control">
+                            <option>Liga</option>
+                            <option>Copa</option>
+                            <option>Amistoso</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="local" class="form-check-input">
+                        <label class="form-check-label">Jugar en casa</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Programar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

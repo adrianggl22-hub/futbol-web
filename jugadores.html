@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-dark text-white">
+        <h4><i class="fas fa-users"></i> Gestión de Jugadores</h4>
+    </div>
+    <div class="card-body">
+        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalJugador">
+            <i class="fas fa-plus"></i> Agregar Jugador
+        </button>
+        
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Dorsal</th><th>Nombre</th><th>Posición</th><th>Edad</th>
+                        <th>Goles</th><th>Asistencias</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for j in jugadores %}
+                    <tr>
+                        <td>{{ j[0] }}</td>
+                        <td><span class="badge bg-secondary">{{ j[2] }}</span></td>
+                        <td>{{ j[1] }}</td>
+                        <td>{{ j[3] }}</td>
+                        <td>{{ j[4] }}</td>
+                        <td><span class="badge bg-success">{{ j[5] }}</span></td>
+                        <td>{{ j[6] }}</td>
+                        <td>
+                            <a href="{{ url_for('eliminar_jugador', id=j[0]) }}" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar jugador?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Agregar Jugador -->
+<div class="modal fade" id="modalJugador" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-user-plus"></i> Nuevo Jugador</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('agregar_jugador') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nombre completo</label>
+                        <input type="text" name="nombre" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Dorsal</label>
+                        <input type="number" name="dorsal" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Posición</label>
+                        <select name="posicion" class="form-control">
+                            <option>Portero</option>
+                            <option>Defensa</option>
+                            <option>Mediocampista</option>
+                            <option>Delantero</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Edad</label>
+                        <input type="number" name="edad" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

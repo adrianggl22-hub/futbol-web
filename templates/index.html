@@ -1,0 +1,122 @@
+﻿{% extends "base.html" %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ total_jugadores }}</h3>
+            <p>Jugadores Registrados</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ total_partidos }}</h3>
+            <p>Partidos Totales</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ partidos_jugados }}</h3>
+            <p>Partidos Jugados</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fas fa-futbol"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ total_goles }}</h3>
+            <p>Goles Anotados</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h4><i class="fas fa-trophy"></i> Top Goleadores</h4>
+                <span class="badge-custom badge-gol">Temporada {{ equipo[2] if equipo else '2025' }}</span>
+            </div>
+            <table class="table-custom">
+                <thead>
+                    <tr><th>Jugador</th><th>Goles</th><th>Rendimiento</th></tr>
+                </thead>
+                <tbody>
+                    {% for j in goleadores %}
+                    <tr>
+                        <td><strong>{{ j[0] }}</strong></td>
+                        <td><span class="badge-custom badge-gol">{{ j[1] }}</span></td>
+                        <td><div class="progress" style="height: 8px;"><div class="progress-bar bg-success" style="width: {{ (j[1] / (goleadores[0][1] if goleadores else 1)) * 100 }}%"></div></div></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" class="text-center">No hay goles registrados</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="content-card">
+            <div class="card-header-custom">
+                <h4><i class="fas fa-bolt"></i> Acciones Rápidas</h4>
+            </div>
+            <div class="text-center">
+                <a href="{{ url_for('jugadores') }}" class="btn btn-primary-custom btn-custom m-2"><i class="fas fa-user-plus"></i> Agregar Jugador</a>
+                <a href="{{ url_for('partidos') }}" class="btn btn-success-custom btn-custom m-2"><i class="fas fa-calendar-plus"></i> Programar Partido</a>
+                <a href="{{ url_for('incidencias') }}" class="btn btn-warning-custom btn-custom m-2"><i class="fas fa-chart-bar"></i> Incidencias</a>
+                <a href="{{ url_for('estadisticas_completas') }}" class="btn btn-info btn-custom m-2"><i class="fas fa-chart-line"></i> Estadísticas</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Equipo -->
+<div class="modal fade" id="modalEditarEquipo" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content modal-content-custom">
+            <div class="modal-header modal-header-custom">
+                <h5 class="modal-title"><i class="fas fa-edit"></i> Editar Equipo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('configuracion') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nombre del Equipo</label>
+                        <input type="text" name="nombre" class="form-control form-control-custom" value="{{ equipo[0] if equipo else 'Mi Equipo' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Categoría</label>
+                        <select name="categoria" class="form-select form-control-custom">
+                            <option value="Senior" {% if equipo and equipo[1] == 'Senior' %}selected{% endif %}>Senior</option>
+                            <option value="Juvenil" {% if equipo and equipo[1] == 'Juvenil' %}selected{% endif %}>Juvenil</option>
+                            <option value="Infantil" {% if equipo and equipo[1] == 'Infantil' %}selected{% endif %}>Infantil</option>
+                            <option value="Femenino" {% if equipo and equipo[1] == 'Femenino' %}selected{% endif %}>Femenino</option>
+                            <option value="Veteranos" {% if equipo and equipo[1] == 'Veteranos' %}selected{% endif %}>Veteranos</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Temporada</label>
+                        <input type="text" name="temporada" class="form-control form-control-custom" value="{{ equipo[2] if equipo else '2025/2026' }}" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary-custom btn-custom">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

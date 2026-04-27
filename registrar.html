@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header bg-success text-white text-center">
+                <h4><i class="fas fa-futbol"></i> Registrar Gol ⚽</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label>Partido</label>
+                        <select name="partido_id" class="form-control" required>
+                            <option value="">Seleccionar partido...</option>
+                            {% for p in partidos %}
+                            <option value="{{ p[0] }}">{{ p[1] }} vs {{ p[2] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label>Jugador que marcó</label>
+                        <select name="jugador_id" class="form-control" required>
+                            <option value="">Seleccionar jugador...</option>
+                            {% for j in jugadores %}
+                            <option value="{{ j[0] }}">#{{ j[2] }} - {{ j[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label>Minuto del gol</label>
+                        <input type="number" name="minuto" class="form-control" placeholder="Ej: 35" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-futbol"></i> ¡GOLAZO!
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if partidos|length == 0 or jugadores|length == 0 %}
+<div class="alert alert-warning mt-3 text-center">
+    <i class="fas fa-exclamation-triangle"></i>
+    Necesitas tener al menos un partido programado y un jugador registrado.
+</div>
+{% endif %}
+{% endblock %}

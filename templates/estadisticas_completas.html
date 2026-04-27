@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-center mb-4"><i class="fas fa-chart-line"></i> ESTADÍSTICAS COMPLETAS</h2>
+
+<!-- Resumen general -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+                <h3>{{ total_partidos }}</h3>
+                <p>Partidos Jugados</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <h3>{{ goles_favor }}</h3>
+                <p>Goles a Favor</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center bg-danger text-white">
+            <div class="card-body">
+                <h3>{{ goles_contra }}</h3>
+                <p>Goles en Contra</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de goleadores -->
+<div class="card mb-4">
+    <div class="card-header bg-dark text-white">
+        <h5><i class="fas fa-trophy"></i> TABLA DE GOLEADORES</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Pos</th><th>Jugador</th><th>Dorsal</th><th>Goles</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g in goleadores %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ g[0] }}</td>
+                    <td>{{ g[2] }}</td>
+                    <td><span class="badge bg-success">{{ g[1] }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Estadísticas detalladas por partido -->
+<div class="card">
+    <div class="card-header bg-dark text-white">
+        <h5><i class="fas fa-table"></i> ESTADÍSTICAS POR PARTIDO</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="table-dark">
+                    <tr class="text-center">
+                        <th rowspan="2">Fecha</th>
+                        <th rowspan="2">Rival</th>
+                        <th colspan="2">Goles</th>
+                        <th colspan="2">Remates</th>
+                        <th colspan="2">Tiros Libres</th>
+                        <th colspan="2">T.Esquina</th>
+                        <th colspan="2">T.Rojas</th>
+                        <th colspan="2">T.Amarillas</th>
+                        <th colspan="2">P.Balón</th>
+                        <th colspan="2">Faltas</th>
+                        <th colspan="2">F.Fuego</th>
+                        <th colspan="2">Penales</th>
+                        <th colspan="2">Expulsados</th>
+                        <th colspan="2">Lesionados</th>
+                    </tr>
+                    <tr class="text-center">
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                        <th>L</th><th>V</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in estadisticas %}
+                    <tr class="text-center">
+                        <td>{{ e[0] }}</td>
+                        <td>{{ e[1] }}</td>
+                        <td><strong>{{ e[2] }}</strong></td>
+                        <td><strong>{{ e[3] }}</strong></td>
+                        <td>{{ e[4] or 0 }}</td>
+                        <td>{{ e[5] or 0 }}</td>
+                        <td>{{ e[6] or 0 }}</td>
+                        <td>{{ e[7] or 0 }}</td>
+                        <td>{{ e[8] or 0 }}</td>
+                        <td>{{ e[9] or 0 }}</td>
+                        <td>{{ e[10] or 0 }}</td>
+                        <td>{{ e[11] or 0 }}</td>
+                        <td>{{ e[12] or 0 }}</td>
+                        <td>{{ e[13] or 0 }}</td>
+                        <td>{{ e[14] or 0 }}%</td>
+                        <td>{{ e[15] or 0 }}%</td>
+                        <td>{{ e[16] or 0 }}</td>
+                        <td>{{ e[17] or 0 }}</td>
+                        <td>{{ e[18] or 0 }}</td>
+                        <td>{{ e[19] or 0 }}</td>
+                        <td>{{ e[20] or 0 }}</td>
+                        <td>{{ e[21] or 0 }}</td>
+                        <td class="table-danger">{{ e[22] or 0 }}</td>
+                        <td class="table-danger">{{ e[23] or 0 }}</td>
+                        <td class="table-warning">{{ e[24] or 0 }}</td>
+                        <td class="table-warning">{{ e[25] or 0 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

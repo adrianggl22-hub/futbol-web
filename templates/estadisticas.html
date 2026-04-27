@@ -1,0 +1,87 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-center mb-4">Estadísticas del Equipo</h2>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center bg-info text-white">
+            <div class="card-body">
+                <h3>{{ jugados }}</h3>
+                <p>Partidos Jugados</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <h3>{{ goles_favor }}</h3>
+                <p>Goles a Favor</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center bg-danger text-white">
+            <div class="card-body">
+                <h3>{{ goles_contra }}</h3>
+                <p>Goles en Contra</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5>Tabla de Goleadores</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead class="table-dark">
+                        <tr><th>Pos</th><th>Jugador</th><th>Dorsal</th><th>Goles</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for g in goleadores %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ g[0] }}</td>
+                            <td>{{ g[2] }}</td>
+                            <td><span class="badge bg-success">{{ g[1] }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4">No hay goles</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5>Últimos Resultados</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr><th>Fecha</th><th>Rival</th><th>Resultado</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for u in ultimos %}
+                        <tr>
+                            <td>{{ u[0] }}</td>
+                            <td>{{ u[1] }}</td>
+                            <td><strong>{{ u[2] }} - {{ u[3] }}</strong></td>
+                        </tr>
+                        {% else %}
+                        <table><td colspan="3">No hay partidos</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4><i class="fas fa-chart-bar"></i> INCIDENCIAS DEL PARTIDO</h4>
+            </div>
+            <div class="card-body">
+                
+                <!-- Selección de partido -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mx-auto">
+                        <label class="form-label fw-bold">Seleccionar Partido</label>
+                        <select id="selectPartido" class="form-select" onchange="cargarPartido(this.value)">
+                            <option value="">-- Seleccione un partido --</option>
+                            {% for p in partidos %}
+                            <option value="{{ p[0] }}">{{ p[1] }} vs {{ p[2] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Formulario de incidencias (oculto inicialmente) -->
+                <div id="formularioIncidencias" style="display: none;">
+                    <form method="POST" action="{{ url_for('guardar_incidencias') }}">
+                        <input type="hidden" name="partido_id" id="partido_id">
+                        
+                        <!-- Encabezado del partido -->
+                        <div class="row mb-4">
+                            <div class="col-5 text-end">
+                                <h3 id="equipoLocal">MI EQUIPO</h3>
+                            </div>
+                            <div class="col-2 text-center">
+                                <h3 class="bg-dark text-white p-2 rounded">VS</h3>
+                            </div>
+                            <div class="col-5">
+                                <h3 id="equipoVisitante">RIVAL</h3>
+                            </div>
+                        </div>
+
+                        <!-- Tabla de estadísticas -->
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead class="table-dark">
+                                    <tr class="text-center">
+                                        <th>Estadística</th>
+                                        <th width="30%">Local</th>
+                                        <th width="30%">Visitante</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Goles</strong></td>
+                                        <td><input type="number" name="goles_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="goles_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Remates</strong></td>
+                                        <td><input type="number" name="remates_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="remates_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tiros Libres</strong></td>
+                                        <td><input type="number" name="tiros_libres_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="tiros_libres_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tiros de Esquina</strong></td>
+                                        <td><input type="number" name="tiros_esquina_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="tiros_esquina_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tarjetas Rojas</strong></td>
+                                        <td><input type="number" name="tarjetas_rojas_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="tarjetas_rojas_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tarjetas Amarillas</strong></td>
+                                        <td><input type="number" name="tarjetas_amarillas_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="tarjetas_amarillas_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Posesión de Balón (%)</strong></td>
+                                        <td><input type="number" name="posesion_local" class="form-control" value="50" min="0" max="100"></td>
+                                        <td><input type="number" name="posesion_visitante" class="form-control" value="50" min="0" max="100"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Faltas Cometidas</strong></td>
+                                        <td><input type="number" name="faltas_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="faltas_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fueras de Juego</strong></td>
+                                        <td><input type="number" name="fueras_fuego_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="fueras_fuego_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Penales</strong></td>
+                                        <td><input type="number" name="penales_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="penales_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr class="table-danger">
+                                        <td><strong>Expulsados</strong></td>
+                                        <td><input type="number" name="expulsados_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="expulsados_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                    <tr class="table-warning">
+                                        <td><strong>Lesionados</strong></td>
+                                        <td><input type="number" name="lesionados_local" class="form-control" value="0" min="0"></td>
+                                        <td><input type="number" name="lesionados_visitante" class="form-control" value="0" min="0"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Detalle de goles -->
+                        <div class="card mt-4">
+                            <div class="card-header bg-success text-white">
+                                <h5><i class="fas fa-futbol"></i> DETALLE DE GOLES</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="goles-container">
+                                    <div class="row mb-2 gol-row">
+                                        <div class="col-4">
+                                            <select name="jugador_gol[]" class="form-select" placeholder="Jugador">
+                                                <option value="">Seleccionar jugador...</option>
+                                                {% for j in jugadores %}
+                                                <option value="{{ j[0] }}">{{ j[2] }} - {{ j[1] }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="col-3">
+                                            <input type="number" name="minuto_gol[]" class="form-control" placeholder="Minuto">
+                                        </div>
+                                        <div class="col-3">
+                                            <select name="equipo_gol[]" class="form-select">
+                                                <option value="local">Local</option>
+                                                <option value="visitante">Visitante</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-2">
+                                            <button type="button" class="btn btn-danger btn-sm" onclick="eliminarGol(this)">🗑️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-success mt-2" onclick="agregarGol()">
+                                    <i class="fas fa-plus"></i> Agregar Gol
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Botones de acción -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Guardar Incidencias
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-lg" onclick="finalizarPartido()">
+                                <i class="fas fa-flag-checkered"></i> Finalizar Partido
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Datos de ejemplo
+    const equipos = {
+        local: "{{ equipo_nombre if equipo_nombre else 'Mi Equipo' }}",
+        visitante: ""
+    };
+
+    function cargarPartido(partidoId) {
+        if (partidoId) {
+            document.getElementById('partido_id').value = partidoId;
+            document.getElementById('formularioIncidencias').style.display = 'block';
+            // Aquí podrías cargar datos existentes del partido
+        } else {
+            document.getElementById('formularioIncidencias').style.display = 'none';
+        }
+    }
+
+    function agregarGol() {
+        const container = document.getElementById('goles-container');
+        const newRow = document.createElement('div');
+        newRow.className = 'row mb-2 gol-row';
+        newRow.innerHTML = `
+            <div class="col-4">
+                <select name="jugador_gol[]" class="form-select">
+                    <option value="">Seleccionar jugador...</option>
+                    {% for j in jugadores %}
+                    <option value="{{ j[0] }}">{{ j[2] }} - {{ j[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-3">
+                <input type="number" name="minuto_gol[]" class="form-control" placeholder="Minuto">
+            </div>
+            <div class="col-3">
+                <select name="equipo_gol[]" class="form-select">
+                    <option value="local">Local</option>
+                    <option value="visitante">Visitante</option>
+                </select>
+            </div>
+            <div class="col-2">
+                <button type="button" class="btn btn-danger btn-sm" onclick="eliminarGol(this)">🗑️</button>
+            </div>
+        `;
+        container.appendChild(newRow);
+    }
+
+    function eliminarGol(btn) {
+        btn.closest('.gol-row').remove();
+    }
+
+    function finalizarPartido() {
+        if (confirm('¿Estás seguro de finalizar este partido? No podrás editarlo después.')) {
+            document.querySelector('form').submit();
+        }
+    }
+</script>
+{% endblock %}
