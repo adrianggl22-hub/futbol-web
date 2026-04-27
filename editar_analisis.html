@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+
+{% block page_title %}Editar Análisis del Rival{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="card-header-custom">
+        <h4><i class="fas fa-edit"></i> Editar Análisis: {{ analisis[2] }}</h4>
+        <a href="{{ url_for('listar_analisis_rival') }}" class="btn btn-primary-custom btn-custom">
+            <i class="fas fa-list"></i> Volver
+        </a>
+    </div>
+    
+    <form method="POST" action="{{ url_for('guardar_analisis_rival') }}">
+        <input type="hidden" name="analisis_id" value="{{ analisis[0] }}">
+        
+        <!-- Datos básicos -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Fecha del Análisis</label>
+                <input type="date" name="fecha_analisis" class="form-control form-control-custom" value="{{ analisis[1] }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Equipo Rival</label>
+                <input type="text" name="equipo_rival" class="form-control form-control-custom" value="{{ analisis[2] }}" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Competición</label>
+                <select name="competicion" class="form-select form-control-custom">
+                    <option value="Liga" {% if analisis[3] == 'Liga' %}selected{% endif %}>Liga</option>
+                    <option value="Copa" {% if analisis[3] == 'Copa' %}selected{% endif %}>Copa</option>
+                    <option value="Amistoso" {% if analisis[3] == 'Amistoso' %}selected{% endif %}>Amistoso</option>
+                    <option value="Champions" {% if analisis[3] == 'Champions' %}selected{% endif %}>Champions</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold">Fecha del Partido</label>
+                <input type="date" name="fecha_partido" class="form-control form-control-custom" value="{{ analisis[4] }}">
+            </div>
+        </div>
+
+        <!-- Presión y Repliegue -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Presión y Repliegue</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Pressing</label>
+                        <select name="presion" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Alto" {% if analisis[5] == 'Alto' %}selected{% endif %}>Alto</option>
+                            <option value="Medio" {% if analisis[5] == 'Medio' %}selected{% endif %}>Medio</option>
+                            <option value="Bajo" {% if analisis[5] == 'Bajo' %}selected{% endif %}>Bajo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Repliegue</label>
+                        <select name="repliegue" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Presión tras pérdida" {% if analisis[6] == 'Presión tras pérdida' %}selected{% endif %}>Presión tras pérdida</option>
+                            <option value="Mixto" {% if analisis[6] == 'Mixto' %}selected{% endif %}>Mixto</option>
+                            <option value="Intensivo" {% if analisis[6] == 'Intensivo' %}selected{% endif %}>Intensivo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Distancia entre líneas</label>
+                        <select name="distancia_lineas" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Mucha" {% if analisis[7] == 'Mucha' %}selected{% endif %}>Mucha</option>
+                            <option value="Media" {% if analisis[7] == 'Media' %}selected{% endif %}>Media</option>
+                            <option value="Poca" {% if analisis[7] == 'Poca' %}selected{% endif %}>Poca</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transiciones -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Transiciones</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Transición Ofensiva (Recuperar)</label>
+                        <textarea name="transicion_ofensiva" class="form-control form-control-custom" rows="3">{{ analisis[8] if analisis[8] else '' }}</textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Transición Defensiva (Tras pérdida)</label>
+                        <textarea name="transicion_defensiva" class="form-control form-control-custom" rows="3">{{ analisis[9] if analisis[9] else '' }}</textarea>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Ocupación del campo</label>
+                        <select name="ocupacion_campo" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Amplio" {% if analisis[10] == 'Amplio' %}selected{% endif %}>Amplio</option>
+                            <option value="Compacto" {% if analisis[10] == 'Compacto' %}selected{% endif %}>Compacto</option>
+                            <option value="Adelantado" {% if analisis[10] == 'Adelantado' %}selected{% endif %}>Adelantado</option>
+                            <option value="Atrasado" {% if analisis[10] == 'Atrasado' %}selected{% endif %}>Atrasado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Tipo de juego</label>
+                        <select name="tipo_juego" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Combinativo" {% if analisis[11] == 'Combinativo' %}selected{% endif %}>Combinativo</option>
+                            <option value="Directo" {% if analisis[11] == 'Directo' %}selected{% endif %}>Directo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Defensa -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Defensa</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Lado débil</label>
+                        <select name="lado_debil" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Carril Derecho" {% if analisis[12] == 'Carril Derecho' %}selected{% endif %}>Carril Derecho</option>
+                            <option value="Carril Centro" {% if analisis[12] == 'Carril Centro' %}selected{% endif %}>Carril Centro</option>
+                            <option value="Carril Izquierdo" {% if analisis[12] == 'Carril Izquierdo' %}selected{% endif %}>Carril Izquierdo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Coberturas</label>
+                        <select name="coberturas" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien" {% if analisis[13] == 'Bien' %}selected{% endif %}>Bien</option>
+                            <option value="Regular" {% if analisis[13] == 'Regular' %}selected{% endif %}>Regular</option>
+                            <option value="Mal" {% if analisis[13] == 'Mal' %}selected{% endif %}>Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Juego aéreo</label>
+                        <select name="juego_aereo_defensa" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien" {% if analisis[14] == 'Bien' %}selected{% endif %}>Bien</option>
+                            <option value="Regular" {% if analisis[14] == 'Regular' %}selected{% endif %}>Regular</option>
+                            <option value="Mal" {% if analisis[14] == 'Mal' %}selected{% endif %}>Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Trabaja en defensa</label>
+                        <select name="trabaja_defensa" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Si" {% if analisis[15] == 'Si' %}selected{% endif %}>Sí</option>
+                            <option value="No" {% if analisis[15] == 'No' %}selected{% endif %}>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centro del campo -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Centro del Campo</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Características MC</label>
+                        <select name="caracteristicas_mc" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Defensivo" {% if analisis[16] == 'Defensivo' %}selected{% endif %}>Defensivo</option>
+                            <option value="Ofensivo" {% if analisis[16] == 'Ofensivo' %}selected{% endif %}>Ofensivo</option>
+                            <option value="Mixto" {% if analisis[16] == 'Mixto' %}selected{% endif %}>Mixto</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Coberturas Cen/Lat</label>
+                        <select name="coberturas_cen_lat" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien" {% if analisis[17] == 'Bien' %}selected{% endif %}>Bien</option>
+                            <option value="Regular" {% if analisis[17] == 'Regular' %}selected{% endif %}>Regular</option>
+                            <option value="Mal" {% if analisis[17] == 'Mal' %}selected{% endif %}>Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Situación EXT</label>
+                        <select name="situacion_ext" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Abierto" {% if analisis[18] == 'Abierto' %}selected{% endif %}>Abierto</option>
+                            <option value="Cerrado" {% if analisis[18] == 'Cerrado' %}selected{% endif %}>Cerrado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Llegada 2° línea</label>
+                        <select name="llegada_2da_linea" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Si" {% if analisis[22] == 'Si' %}selected{% endif %}>Sí</option>
+                            <option value="No" {% if analisis[22] == 'No' %}selected{% endif %}>No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ataque -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Ataque</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Juego aéreo</label>
+                        <select name="juego_aereo_ataque" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien" {% if analisis[19] == 'Bien' %}selected{% endif %}>Bien</option>
+                            <option value="Regular" {% if analisis[19] == 'Regular' %}selected{% endif %}>Regular</option>
+                            <option value="Mal" {% if analisis[19] == 'Mal' %}selected{% endif %}>Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Incorporación Cen/Lat</label>
+                        <select name="incorporacion_cen_lat" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Si" {% if analisis[20] == 'Si' %}selected{% endif %}>Sí</option>
+                            <option value="No" {% if analisis[20] == 'No' %}selected{% endif %}>No</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Central inicia</label>
+                        <select name="central_inicia" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Corto" {% if analisis[21] == 'Corto' %}selected{% endif %}>Corto</option>
+                            <option value="Largo" {% if analisis[21] == 'Largo' %}selected{% endif %}>Largo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Actuación EXT</label>
+                        <select name="actuacion_ext" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Diagonales" {% if analisis[23] == 'Diagonales' %}selected{% endif %}>Diagonales</option>
+                            <option value="Amplios" {% if analisis[23] == 'Amplios' %}selected{% endif %}>Amplios</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Juego aéreo centro</label>
+                        <select name="juego_aereo_centro" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien" {% if analisis[24] == 'Bien' %}selected{% endif %}>Bien</option>
+                            <option value="Regular" {% if analisis[24] == 'Regular' %}selected{% endif %}>Regular</option>
+                            <option value="Mal" {% if analisis[24] == 'Mal' %}selected{% endif %}>Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Desmarques</label>
+                        <select name="desmarques" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Apoyo" {% if analisis[25] == 'Apoyo' %}selected{% endif %}>Apoyo</option>
+                            <option value="Ruptura" {% if analisis[25] == 'Ruptura' %}selected{% endif %}>Ruptura</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jugadores Clave -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-star"></i> Jugadores Clave del Rival</h5>
+            </div>
+            <div class="card-body">
+                <div id="jugadores-container">
+                    {% for j in jugadores %}
+                    <div class="row mb-3 jugador-row">
+                        <div class="col-md-3"><input type="text" name="jugador_nombre[]" class="form-control" placeholder="Nombre" value="{{ j[2] }}"></div>
+                        <div class="col-md-2"><input type="text" name="jugador_posicion[]" class="form-control" placeholder="Posición" value="{{ j[3] }}"></div>
+                        <div class="col-md-1"><input type="number" name="jugador_dorsal[]" class="form-control" placeholder="Dorsal" value="{{ j[4] }}"></div>
+                        <div class="col-md-3"><input type="text" name="jugador_fortalezas[]" class="form-control" placeholder="Fortalezas" value="{{ j[5] }}"></div>
+                        <div class="col-md-3"><input type="text" name="jugador_debilidades[]" class="form-control" placeholder="Debilidades" value="{{ j[6] }}"></div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="btn btn-primary-custom btn-custom" onclick="agregarJugador()">
+                    <i class="fas fa-plus"></i> Agregar Jugador
+                </button>
+            </div>
+        </div>
+
+        <!-- Comportamientos -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Análisis Detallado</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Comportamientos Ofensivos</label>
+                    <textarea name="comportamientos_ofensivos" class="form-control form-control-custom" rows="4">{{ analisis[26] if analisis[26] else '' }}</textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Comportamientos Defensivos</label>
+                    <textarea name="comportamientos_defensivos" class="form-control form-control-custom" rows="4">{{ analisis[27] if analisis[27] else '' }}</textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Observaciones Generales</label>
+                    <textarea name="observaciones" class="form-control form-control-custom" rows="3">{{ analisis[28] if analisis[28] else '' }}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success-custom btn-custom btn-lg">
+                <i class="fas fa-save"></i> Guardar Cambios
+            </button>
+            <a href="{{ url_for('listar_analisis_rival') }}" class="btn btn-secondary btn-custom btn-lg">
+                <i class="fas fa-times"></i> Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+    function agregarJugador() {
+        const container = document.getElementById('jugadores-container');
+        const newRow = document.createElement('div');
+        newRow.className = 'row mb-3 jugador-row';
+        newRow.innerHTML = `
+            <div class="col-md-3"><input type="text" name="jugador_nombre[]" class="form-control" placeholder="Nombre"></div>
+            <div class="col-md-2"><input type="text" name="jugador_posicion[]" class="form-control" placeholder="Posición"></div>
+            <div class="col-md-1"><input type="number" name="jugador_dorsal[]" class="form-control" placeholder="Dorsal"></div>
+            <div class="col-md-3"><input type="text" name="jugador_fortalezas[]" class="form-control" placeholder="Fortalezas"></div>
+            <div class="col-md-3"><input type="text" name="jugador_debilidades[]" class="form-control" placeholder="Debilidades"></div>
+        `;
+        container.appendChild(newRow);
+    }
+</script>
+{% endblock %}

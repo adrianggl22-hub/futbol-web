@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block page_title %}Ver Análisis del Rival{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="card-header-custom">
+        <h4><i class="fas fa-chart-line"></i> Análisis Táctico: {{ analisis[2] }}</h4>
+        <div>
+            <a href="{{ url_for('editar_analisis_rival', id=analisis[0]) }}" class="btn btn-warning-custom btn-custom">
+                <i class="fas fa-edit"></i> Editar
+            </a>
+            <a href="{{ url_for('listar_analisis_rival') }}" class="btn btn-primary-custom btn-custom">
+                <i class="fas fa-list"></i> Volver
+            </a>
+        </div>
+    </div>
+
+    <!-- Datos básicos -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fas fa-info-circle"></i> Datos del Partido</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Fecha Análisis:</strong><br>
+                    {{ analisis[1] }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Equipo Rival:</strong><br>
+                    <span class="badge-custom badge-gol">{{ analisis[2] }}</span>
+                </div>
+                <div class="col-md-3">
+                    <strong>Competición:</strong><br>
+                    {{ analisis[3] }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Fecha Partido:</strong><br>
+                    {{ analisis[4] if analisis[4] else 'No especificada' }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Presión y Repliegue -->
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-compress"></i> Presión</h6>
+                </div>
+                <div class="card-body text-center">
+                    <span class="badge-custom {% if analisis[5] == 'Alto' %}badge-gol{% else %}badge-tarjeta{% endif %}">
+                        {{ analisis[5] if analisis[5] else 'No especificado' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-arrows-alt"></i> Repliegue</h6>
+                </div>
+                <div class="card-body text-center">
+                    <span class="badge-custom {% if analisis[6] == 'Intensivo' %}badge-gol{% else %}badge-tarjeta{% endif %}">
+                        {{ analisis[6] if analisis[6] else 'No especificado' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-arrows-alt-h"></i> Distancia entre líneas</h6>
+                </div>
+                <div class="card-body text-center">
+                    <span class="badge-custom">{{ analisis[7] if analisis[7] else 'No especificado' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transiciones -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-forward"></i> Transición Ofensiva</h6>
+                </div>
+                <div class="card-body">
+                    <p>{{ analisis[8] if analisis[8] else 'No especificado' }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-backward"></i> Transición Defensiva</h6>
+                </div>
+                <div class="card-body">
+                    <p>{{ analisis[9] if analisis[9] else 'No especificado' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ocupación y Tipo de juego -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-map-marker-alt"></i> Ocupación del campo</h6>
+                </div>
+                <div class="card-body text-center">
+                    <span class="badge-custom">{{ analisis[10] if analisis[10] else 'No especificado' }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-play"></i> Tipo de juego</h6>
+                </div>
+                <div class="card-body text-center">
+                    <span class="badge-custom">{{ analisis[11] if analisis[11] else 'No especificado' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Defensa -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fas fa-shield-alt"></i> Defensa</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Lado débil:</strong><br>
+                    {{ analisis[12] if analisis[12] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Coberturas:</strong><br>
+                    {{ analisis[13] if analisis[13] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Juego aéreo:</strong><br>
+                    {{ analisis[14] if analisis[14] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Trabaja en defensa:</strong><br>
+                    {{ analisis[15] if analisis[15] else 'No especificado' }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Centro del campo -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fas fa-futbol"></i> Centro del Campo</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Características MC:</strong><br>
+                    {{ analisis[16] if analisis[16] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Coberturas Cen/Lat:</strong><br>
+                    {{ analisis[17] if analisis[17] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Situación EXT:</strong><br>
+                    {{ analisis[18] if analisis[18] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Llegada 2° línea:</strong><br>
+                    {{ analisis[22] if analisis[22] else 'No especificado' }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ataque -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fas fa-bullseye"></i> Ataque</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Juego aéreo:</strong><br>
+                    {{ analisis[19] if analisis[19] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Incorporación Cen/Lat:</strong><br>
+                    {{ analisis[20] if analisis[20] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Central inicia:</strong><br>
+                    {{ analisis[21] if analisis[21] else 'No especificado' }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Actuación EXT:</strong><br>
+                    {{ analisis[23] if analisis[23] else 'No especificado' }}
+                </div>
+                <div class="col-md-3 mt-3">
+                    <strong>Juego aéreo centro:</strong><br>
+                    {{ analisis[24] if analisis[24] else 'No especificado' }}
+                </div>
+                <div class="col-md-3 mt-3">
+                    <strong>Desmarques:</strong><br>
+                    {{ analisis[25] if analisis[25] else 'No especificado' }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jugadores Clave -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fas fa-star"></i> Jugadores Clave del Rival</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Posición</th>
+                            <th>Dorsal</th>
+                            <th>Fortalezas</th>
+                            <th>Debilidades</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for j in jugadores %}
+                        <tr>
+                            <td><strong>{{ j[2] }}</strong></td>
+                            <td>{{ j[3] }}</td>
+                            <td>{{ j[4] if j[4] else '-' }}</td>
+                            <td>{{ j[5] if j[5] else '-' }}</td>
+                            <td>{{ j[6] if j[6] else '-' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center">No se registraron jugadores clave</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comportamientos -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-comment-dots"></i> Comportamientos Ofensivos</h6>
+                </div>
+                <div class="card-body">
+                    <p>{{ analisis[26] if analisis[26] else 'No especificado' }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="mb-0"><i class="fas fa-comment-dots"></i> Comportamientos Defensivos</h6>
+                </div>
+                <div class="card-body">
+                    <p>{{ analisis[27] if analisis[27] else 'No especificado' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Observaciones -->
+    <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fas fa-eye"></i> Observaciones Generales</h5>
+        </div>
+        <div class="card-body">
+            <p>{{ analisis[28] if analisis[28] else 'No hay observaciones' }}</p>
+        </div>
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('listar_analisis_rival') }}" class="btn btn-primary-custom btn-custom">
+            <i class="fas fa-list"></i> Volver al listado
+        </a>
+    </div>
+</div>
+{% endblock %}

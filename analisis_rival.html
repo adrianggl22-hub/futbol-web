@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{% block page_title %}Análisis del Rival{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <div class="card-header-custom">
+        <h4><i class="fas fa-chart-line"></i> Nuevo Análisis Táctico</h4>
+        <span class="badge-custom badge-gol">Scouting</span>
+    </div>
+    
+    <form method="POST" action="{{ url_for('guardar_analisis_rival') }}">
+        <!-- Datos básicos -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Fecha del Análisis</label>
+                <input type="date" name="fecha_analisis" class="form-control form-control-custom" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Equipo Rival</label>
+                <input type="text" name="equipo_rival" class="form-control form-control-custom" placeholder="Ej: Real Madrid" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Competición</label>
+                <select name="competicion" class="form-select form-control-custom">
+                    <option value="Liga">Liga</option>
+                    <option value="Copa">Copa</option>
+                    <option value="Amistoso">Amistoso</option>
+                    <option value="Champions">Champions</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Fecha del Partido</label>
+                <input type="date" name="fecha_partido" class="form-control form-control-custom">
+            </div>
+        </div>
+
+        <!-- SECCIÓN: PRESION Y REPLIEGUE -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-compress"></i> Presión y Repliegue</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Pressing</label>
+                        <select name="presion" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Alto">Alto</option>
+                            <option value="Medio">Medio</option>
+                            <option value="Bajo">Bajo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Repliegue</label>
+                        <select name="repliegue" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Presión tras pérdida">Presión tras pérdida</option>
+                            <option value="Mixto">Mixto</option>
+                            <option value="Intensivo">Intensivo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Distancia entre líneas</label>
+                        <select name="distancia_lineas" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Mucha">Mucha</option>
+                            <option value="Media">Media</option>
+                            <option value="Poca">Poca</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: TRANSICIONES -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-exchange-alt"></i> Transiciones</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Transición Ofensiva (Recuperar)</label>
+                        <textarea name="transicion_ofensiva" class="form-control form-control-custom" rows="3" placeholder="Comportamientos en transición ofensiva..."></textarea>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Transición Defensiva (Tras pérdida)</label>
+                        <textarea name="transicion_defensiva" class="form-control form-control-custom" rows="3" placeholder="Comportamientos en transición defensiva..."></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Ocupación del campo</label>
+                        <select name="ocupacion_campo" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Amplio">Amplio</option>
+                            <option value="Compacto">Compacto</option>
+                            <option value="Adelantado">Adelantado</option>
+                            <option value="Atrasado">Atrasado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Tipo de juego</label>
+                        <select name="tipo_juego" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Combinativo">Combinativo</option>
+                            <option value="Directo">Directo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: DEFENSA -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-shield-alt"></i> Defensa</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Lado débil</label>
+                        <select name="lado_debil" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Carril Derecho">Carril Derecho</option>
+                            <option value="Carril Centro">Carril Centro</option>
+                            <option value="Carril Izquierdo">Carril Izquierdo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Coberturas</label>
+                        <select name="coberturas" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien">Bien</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Mal">Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Juego aéreo</label>
+                        <select name="juego_aereo_defensa" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien">Bien</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Mal">Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Trabaja en defensa</label>
+                        <select name="trabaja_defensa" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Si">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: CENTRO DEL CAMPO -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-futbol"></i> Centro del Campo</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Características MC</label>
+                        <select name="caracteristicas_mc" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Defensivo">Defensivo</option>
+                            <option value="Ofensivo">Ofensivo</option>
+                            <option value="Mixto">Mixto</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Coberturas Cen/Lat</label>
+                        <select name="coberturas_cen_lat" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien">Bien</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Mal">Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Situación EXT</label>
+                        <select name="situacion_ext" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Abierto">Abierto</option>
+                            <option value="Cerrado">Cerrado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Llegada 2° línea</label>
+                        <select name="llegada_2da_linea" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Si">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: ATAQUE -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-bullseye"></i> Ataque</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Juego aéreo</label>
+                        <select name="juego_aereo_ataque" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien">Bien</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Mal">Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Incorporación Cen/Lat</label>
+                        <select name="incorporacion_cen_lat" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Si">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Central inicia</label>
+                        <select name="central_inicia" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Corto">Corto</option>
+                            <option value="Largo">Largo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-bold">Actuación EXT</label>
+                        <select name="actuacion_ext" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Diagonales">Diagonales</option>
+                            <option value="Amplios">Amplios</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Juego aéreo centro</label>
+                        <select name="juego_aereo_centro" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bien">Bien</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Mal">Mal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-bold">Desmarques</label>
+                        <select name="desmarques" class="form-select form-control-custom">
+                            <option value="">Seleccionar...</option>
+                            <option value="Apoyo">Apoyo</option>
+                            <option value="Ruptura">Ruptura</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JUGADORES CLAVE -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-star"></i> Jugadores Clave del Rival</h5>
+            </div>
+            <div class="card-body">
+                <div id="jugadores-container">
+                    <div class="row mb-3 jugador-row">
+                        <div class="col-md-3"><input type="text" name="jugador_nombre[]" class="form-control" placeholder="Nombre"></div>
+                        <div class="col-md-2"><input type="text" name="jugador_posicion[]" class="form-control" placeholder="Posición"></div>
+                        <div class="col-md-1"><input type="number" name="jugador_dorsal[]" class="form-control" placeholder="Dorsal"></div>
+                        <div class="col-md-3"><input type="text" name="jugador_fortalezas[]" class="form-control" placeholder="Fortalezas"></div>
+                        <div class="col-md-3"><input type="text" name="jugador_debilidades[]" class="form-control" placeholder="Debilidades"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary-custom btn-custom" onclick="agregarJugador()">
+                    <i class="fas fa-plus"></i> Agregar Jugador
+                </button>
+            </div>
+        </div>
+
+        <!-- COMPORTAMIENTOS -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-comment-dots"></i> Análisis Detallado</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Comportamientos Ofensivos</label>
+                    <textarea name="comportamientos_ofensivos" class="form-control form-control-custom" rows="4" placeholder="Describe los comportamientos ofensivos del rival..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Comportamientos Defensivos</label>
+                    <textarea name="comportamientos_defensivos" class="form-control form-control-custom" rows="4" placeholder="Describe los comportamientos defensivos del rival..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Observaciones Generales</label>
+                    <textarea name="observaciones" class="form-control form-control-custom" rows="3" placeholder="Observaciones adicionales..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success-custom btn-custom btn-lg">
+                <i class="fas fa-save"></i> Guardar Análisis
+            </button>
+            <a href="{{ url_for('listar_analisis_rival') }}" class="btn btn-primary-custom btn-custom btn-lg">
+                <i class="fas fa-list"></i> Ver Análisis Guardados
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+    function agregarJugador() {
+        const container = document.getElementById('jugadores-container');
+        const newRow = document.createElement('div');
+        newRow.className = 'row mb-3 jugador-row';
+        newRow.innerHTML = `
+            <div class="col-md-3"><input type="text" name="jugador_nombre[]" class="form-control" placeholder="Nombre"></div>
+            <div class="col-md-2"><input type="text" name="jugador_posicion[]" class="form-control" placeholder="Posición"></div>
+            <div class="col-md-1"><input type="number" name="jugador_dorsal[]" class="form-control" placeholder="Dorsal"></div>
+            <div class="col-md-3"><input type="text" name="jugador_fortalezas[]" class="form-control" placeholder="Fortalezas"></div>
+            <div class="col-md-3"><input type="text" name="jugador_debilidades[]" class="form-control" placeholder="Debilidades"></div>
+        `;
+        container.appendChild(newRow);
+    }
+</script>
+{% endblock %}
